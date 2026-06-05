@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperaturas Conversor</title>
+    <!-- Usamos Tailwind CSS para un diseño moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos personalizados para ocultar las flechas de los inputs numéricos */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        
+        body {
+            /* Fondo base rojo oscuro a brillante */
+            background: linear-gradient(135deg, #7f1d1d, #ef4444, #991b1b, #dc2626);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Estilos para las figuras flotantes del fondo */
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: float 20s infinite linear;
+            z-index: -1; /* Mantiene las figuras detrás del contenido */
+        }
+
+        /* Figuras específicas */
+        .shape-1 { width: 150px; height: 150px; border-radius: 50%; top: 10%; left: 10%; animation-duration: 25s; }
+        .shape-2 { width: 80px; height: 80px; border-radius: 10px; top: 70%; left: 80%; animation-duration: 18s; animation-direction: reverse; transform: rotate(45deg); }
+        .shape-3 { width: 200px; height: 200px; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; bottom: -50px; left: 30%; animation-duration: 30s; }
+        .shape-4 { width: 100px; height: 100px; border-radius: 50%; top: 20%; right: 15%; animation-duration: 22s; }
+        .shape-5 { width: 60px; height: 60px; border-radius: 5px; top: 80%; left: 15%; animation-duration: 15s; transform: rotate(15deg); }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.8; }
+            50% { transform: translateY(-100px) rotate(180deg) scale(1.1); opacity: 0.4; }
+            100% { transform: translateY(0) rotate(360deg) scale(1); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 font-sans text-gray-800">
+
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+    <div class="shape shape-5"></div>
+
+    <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl w-full max-w-md p-8 border border-white/40 z-10">
+        <!-- Encabezado con Icono -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-red-100 text-red-600 rounded-full mb-4 shadow-inner">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path>
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold text-gray-800 tracking-tight">Temperaturas<br><span class="text-red-600">Conversor</span></h1>
+            <p class="text-sm text-gray-500 mt-2">Escribe en cualquier campo para convertir</p>
+        </div>
+
+        <!-- Campos de entrada -->
+        <div class="space-y-5">
+            
+            <!-- Celsius -->
+            <div class="relative group">
+                <label for="celsius" class="block text-sm font-semibold text-gray-700 mb-1">Grados Celsius (°C)</label>
+                <div class="relative">
+                    <input type="number" id="celsius" placeholder="Ej. 25" 
+                        class="w-full pl-4 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white outline-none transition-all duration-200 text-lg shadow-sm">
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-400 font-medium">
+                        °C
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fahrenheit -->
+            <div class="relative group">
+                <label for="fahrenheit" class="block text-sm font-semibold text-gray-700 mb-1">Grados Fahrenheit (°F)</label>
+                <div class="relative">
+                    <input type="number" id="fahrenheit" placeholder="Ej. 77" 
+                        class="w-full pl-4 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 focus:bg-white outline-none transition-all duration-200 text-lg shadow-sm">
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-400 font-medium">
+                        °F
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kelvin -->
+            <div class="relative group">
+                <label for="kelvin" class="block text-sm font-semibold text-gray-700 mb-1">Kelvin (K)</label>
+                <div class="relative">
+                    <input type="number" id="kelvin" placeholder="Ej. 298.15" 
+                        class="w-full pl-4 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 focus:bg-white outline-none transition-all duration-200 text-lg shadow-sm">
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-400 font-medium">
+                        K
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Botón de Limpiar -->
+        <button id="btn-limpiar" class="mt-8 w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-3 px-4 rounded-xl transition duration-200 flex items-center justify-center gap-2 hover:text-red-600">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+            Limpiar Valores
+        </button>
+
+        <div class="mt-8 pt-4 border-t border-gray-200 text-center">
+            <p class="text-xs text-gray-500 font-medium">
+                Creado por <span class="text-red-600 font-bold">Alejandro Barrera Escobar</span>
+            </p>
+            <p class="text-xs text-gray-400 mt-1 flex items-center justify-center gap-1">
+                <span>Asistido por Gemini IA</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </p>
+        </div>
+    </div>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Referencias a los elementos del DOM
+            const celsiusInput = document.getElementById('celsius');
+            const fahrenheitInput = document.getElementById('fahrenheit');
+            const kelvinInput = document.getElementById('kelvin');
+            const btnLimpiar = document.getElementById('btn-limpiar');
+
+            // Función para redondear a 2 decimales
+            const roundToTwo = (num) => Math.round(num * 100) / 100;
+
+            // Función principal de conversión
+            const convertTemperature = (source) => {
+                const cVal = celsiusInput.value;
+                const fVal = fahrenheitInput.value;
+                const kVal = kelvinInput.value;
+
+                // Si el campo actual se vacía, vaciamos los demás
+                if (source === 'C' && cVal === '') return clearOthers('C');
+                if (source === 'F' && fVal === '') return clearOthers('F');
+                if (source === 'K' && kVal === '') return clearOthers('K');
+
+                // Lógica Matemática de Conversión
+                if (source === 'C') {
+                    const c = parseFloat(cVal);
+                    fahrenheitInput.value = roundToTwo((c * 9/5) + 32);
+                    kelvinInput.value = roundToTwo(c + 273.15);
+                } 
+                else if (source === 'F') {
+                    const f = parseFloat(fVal);
+                    celsiusInput.value = roundToTwo((f - 32) * 5/9);
+                    kelvinInput.value = roundToTwo((f - 32) * 5/9 + 273.15);
+                } 
+                else if (source === 'K') {
+                    const k = parseFloat(kVal);
+                    celsiusInput.value = roundToTwo(k - 273.15);
+                    fahrenheitInput.value = roundToTwo((k - 273.15) * 9/5 + 32);
+                }
+            };
+
+            // Función auxiliar para limpiar los campos que no se están editando
+            const clearOthers = (sourceToKeep) => {
+                if (sourceToKeep !== 'C') celsiusInput.value = '';
+                if (sourceToKeep !== 'F') fahrenheitInput.value = '';
+                if (sourceToKeep !== 'K') kelvinInput.value = '';
+            };
+
+            // Event Listeners para cada input ("input" se dispara con cada tecla/cambio)
+            celsiusInput.addEventListener('input', () => convertTemperature('C'));
+            fahrenheitInput.addEventListener('input', () => convertTemperature('F'));
+            kelvinInput.addEventListener('input', () => convertTemperature('K'));
+
+            // Botón para limpiar todos los campos
+            btnLimpiar.addEventListener('click', () => {
+                celsiusInput.value = '';
+                fahrenheitInput.value = '';
+                kelvinInput.value = '';
+                celsiusInput.focus(); // Devuelve el cursor al primer input
+            });
+        });
+    </script>
+</body>
+</html>
